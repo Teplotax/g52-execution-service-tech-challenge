@@ -62,14 +62,19 @@ jobs:
           path: ${{ steps.pipes.outputs.app_dir }}/target/site/jacoco
           if-no-files-found: ignore
 
-      # sem SONAR_TOKEN no repo a análise é pulada; com ele o quality gate barra o build
+      # o plano free do sonarcloud só analisa a main; nas outras branches o passo é pulado
       - name: SonarCloud
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          BRANCH: ${{ inputs.ref || github.ref_name }}
         working-directory: ${{ steps.pipes.outputs.app_dir }}
         run: |
           if [ -z "$SONAR_TOKEN" ]; then
             echo "::warning::SONAR_TOKEN não configurado, análise do SonarCloud pulada"
+            exit 0
+          fi
+          if [ "$BRANCH" != "main" ]; then
+            echo "::notice::SonarCloud só roda na main, branch $BRANCH pulada"
             exit 0
           fi
           mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar --no-transfer-progress \
