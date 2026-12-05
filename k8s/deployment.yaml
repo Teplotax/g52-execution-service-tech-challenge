@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: execution-service
+  namespace: execution
+  labels:
+    app: execution-service
+spec:
+  selector:
+    matchLabels:
+      app: execution-service
+  template:
+    metadata:
+      labels:
+        app: execution-service
+    spec:
+      serviceAccountName: execution-service
+      containers:
+        - name: app
+          image: "${APP_IMAGE}"
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: execution-service-config
+            - configMapRef:
+                name: execution-service-infra
+            - secretRef:
+                name: execution-service-secrets
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "384Mi"
+            limits:
+              cpu: "500m"
+              memory: "768Mi"

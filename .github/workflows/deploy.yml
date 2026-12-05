@@ -1,0 +1,372 @@
+name: "Deploy"
+
+# chamado pelos workflows de dev (develop), hom (release/*) e prod (main)
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+      ref:
+        type: string
+        default: ""
+
+jobs:
+  config:
+    name: Load Config
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    outputs:
+      service: ${{ steps.pipes.outputs.service }}
+      namespace: ${{ steps.pipes.outputs.namespace }}
+      app_dir: ${{ steps.pipes.outputs.app_dir }}
+      java_version: ${{ steps.pipes.outputs.java_version }}
+      aws_region: ${{ steps.pipes.outputs.aws_region }}
+      info_path: ${{ steps.pipes.outputs.info_path }}
+      lb_subnets: ${{ steps.pipes.outputs.lb_subnets }}
+      api_name: ${{ steps.pipes.outputs.api_name }}
+      destroy: ${{ steps.pipes.outputs.destroy }}
+      eks_cluster_name: ${{ steps.pipes.outputs.eks_cluster_name }}
+      db_secret_name: ${{ steps.pipes.outputs.db_secret_name }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Read .pipes.yml
+        id: pipes
+        env:
+          E: .environments.${{ inputs.environment }}
+        run: |
+          for k in service namespace app_dir java_version aws_region info_path lb_subnets api_name; do
+            echo "$k=$(yq ".$k" .pipes.yml)" >> $GITHUB_OUTPUT
+          done
+          echo "destroy=$(yq "$E.destroy" .pipes.yml)" >> $GITHUB_OUTPUT
+          echo "eks_cluster_name=$(yq "$E.eks_cluster_name" .pipes.yml)" >> $GITHUB_OUTPUT
+          echo "db_secret_name=$(yq "$E.db_secret_name // \"\"" .pipes.yml)" >> $GITHUB_OUTPUT
+
+  ci:
+    name: CI
+    needs: config
+    if: needs.config.outputs.destroy != 'true'
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ inputs.ref }}
+    secrets: inherit
+
+  infra:
+    name: Terraform apply (${{ inputs.environment }})
+    needs: [config, ci]
+    if: needs.config.outputs.destroy != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ inputs.environment }}
+
+    concurrency:
+      group: infra-${{ inputs.environment }}
+      cancel-in-progress: false
+
+    outputs:
+      ecr_repository_url: ${{ steps.out.outputs.ecr_repository_url }}
+      role_arn: ${{ steps.out.outputs.role_arn }}
+      config: ${{ steps.out.outputs.config }}
+
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Configure AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/github-actions-terraform-dev
+          aws-region: ${{ needs.config.outputs.aws_region }}
+
+      - name: Terraform Init
+        run: |
+          terraform init -reconfigure \
+            -backend-config="bucket=g52-terraform-state-dev-${{ vars.AWS_ACCOUNT_ID }}" \
+            -backend-config="key=${{ inputs.environment }}/g52-${{ needs.config.outputs.service }}-${{ inputs.environment }}/terraform.tfstate" \
+            -backend-config="region=${{ needs.config.outputs.aws_region }}"
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve -var-file=inventories/${{ inputs.environment }}/terraform.tfvars
+
+      - name: Outputs
+        id: out
+        run: |
+          echo "ecr_repository_url=$(terraform output -raw ecr_repository_url)" >> $GITHUB_OUTPUT
+          echo "role_arn=$(terraform output -raw role_arn)" >> $GITHUB_OUTPUT
+          echo "config=$(terraform output -json config | base64 -w0)" >> $GITHUB_OUTPUT
+
+  build:
+    name: Build & Push to ECR
+    needs: [config, infra]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ inputs.environment }}
+
+    outputs:
+      image: ${{ steps.push.outputs.image }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ needs.config.outputs.java_version }}
+          distribution: temurin
+          cache: maven
+
+      - name: Build JAR
+        working-directory: ${{ needs.config.outputs.app_dir }}
+        run: mvn -B clean package -DskipTests --no-transfer-progress
+
+      - name: Configure AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/github-actions-terraform-dev
+          aws-region: ${{ needs.config.outputs.aws_region }}
+
+      - name: Login to ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push image
+        id: push
+        run: |
+          IMAGE="${{ needs.infra.outputs.ecr_repository_url }}:${GITHUB_SHA}"
+          docker build -t "$IMAGE" ${{ needs.config.outputs.app_dir }}
+          docker push "$IMAGE"
+          echo "image=$IMAGE" >> $GITHUB_OUTPUT
+
+  k8s:
+    name: Kubernetes (${{ inputs.environment }})
+    needs: [config, infra, build]
+    if: ${{ !cancelled() && (needs.config.outputs.destroy == 'true' || needs.build.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: ${{ inputs.environment }}
+
+    concurrency:
+      group: k8s-${{ inputs.environment }}
+      cancel-in-progress: false
+
+    env:
+      SERVICE: ${{ needs.config.outputs.service }}
+      NS: ${{ needs.config.outputs.namespace }}
+      DESTROY: ${{ needs.config.outputs.destroy }}
+      ENVIRONMENT: ${{ inputs.environment }}
+      AWS_REGION: ${{ needs.config.outputs.aws_region }}
+      APP_IMAGE: ${{ needs.build.outputs.image }}
+      ROLE_ARN: ${{ needs.infra.outputs.role_arn }}
+      LB_SUBNETS: ${{ needs.config.outputs.lb_subnets }}
+      NEW_RELIC_LICENSE_KEY: ${{ secrets.NEW_RELIC_LICENSE_KEY }}
+      NEW_RELIC_AGENT_ENABLED: ${{ secrets.NEW_RELIC_LICENSE_KEY != '' }}
+      ENVSUBST_VARS: "$APP_IMAGE $ROLE_ARN $ENVIRONMENT $AWS_REGION $LB_SUBNETS $JWT_JWK_SET_URI $DB_HOST $DB_PORT $DB_NAME $DB_USERNAME $DB_PASSWORD $NEW_RELIC_LICENSE_KEY $NEW_RELIC_AGENT_ENABLED"
+      MANIFESTS: "namespace serviceaccount configmap secret deployment service ingress hpa"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Configure AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/github-actions-terraform-dev
+          aws-region: ${{ needs.config.outputs.aws_region }}
+
+      - name: Check cluster
+        id: cluster
+        run: |
+          if aws eks describe-cluster --name ${{ needs.config.outputs.eks_cluster_name }} > /dev/null 2>&1; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          elif [ "$DESTROY" == "true" ]; then
+            echo "exists=false" >> $GITHUB_OUTPUT
+            echo "cluster não existe, nada pra remover"
+          else
+            echo "cluster ${{ needs.config.outputs.eks_cluster_name }} não existe: rode o deploy do eks antes" >&2
+            exit 1
+          fi
+
+      - name: Resolve JWKS URL
+        if: env.DESTROY != 'true'
+        run: |
+          API_NAME="${{ needs.config.outputs.api_name }}"
+          API_ID=$(aws apigateway get-rest-apis --query "items[?name=='$API_NAME'].id" --output text)
+          [ "$API_ID" == "None" ] && API_ID=""
+          if [ "$(echo $API_ID | wc -w)" -ne 1 ]; then
+            echo "esperava 1 rest api chamado $API_NAME, achei: '$API_ID'" >&2
+            exit 1
+          fi
+          echo "API_ID=$API_ID" >> $GITHUB_ENV
+          echo "JWT_JWK_SET_URI=https://$API_ID.execute-api.$AWS_REGION.amazonaws.com/$ENVIRONMENT/.well-known/jwks.json" >> $GITHUB_ENV
+
+      - name: Read DB credentials
+        if: env.DESTROY != 'true' && needs.config.outputs.db_secret_name != ''
+        run: |
+          SECRET=$(aws secretsmanager get-secret-value \
+            --secret-id "${{ needs.config.outputs.db_secret_name }}" \
+            --query SecretString --output text)
+
+          DB_PASSWORD=$(echo "$SECRET" | jq -r .password)
+          echo "::add-mask::$DB_PASSWORD"
+
+          echo "DB_HOST=$(echo "$SECRET" | jq -r .host)" >> $GITHUB_ENV
+          echo "DB_PORT=$(echo "$SECRET" | jq -r .port)" >> $GITHUB_ENV
+          echo "DB_NAME=$(echo "$SECRET" | jq -r .dbname)" >> $GITHUB_ENV
+          echo "DB_USERNAME=$(echo "$SECRET" | jq -r .username)" >> $GITHUB_ENV
+          echo "DB_PASSWORD=$DB_PASSWORD" >> $GITHUB_ENV
+
+      - name: Update kubeconfig
+        if: steps.cluster.outputs.exists == 'true'
+        run: aws eks update-kubeconfig --name ${{ needs.config.outputs.eks_cluster_name }}
+
+      - name: Render manifests
+        if: steps.cluster.outputs.exists == 'true'
+        run: |
+          mkdir -p rendered
+          for m in $MANIFESTS; do
+            envsubst "$ENVSUBST_VARS" < k8s/$m.yaml > rendered/$m.yaml
+          done
+
+      - name: Apply manifests
+        if: env.DESTROY != 'true'
+        env:
+          INFRA_CONFIG: ${{ needs.infra.outputs.config }}
+        run: |
+          kubectl apply -f rendered/namespace.yaml
+          echo "$INFRA_CONFIG" | base64 -d | jq -r 'to_entries[] | "\(.key)=\(.value)"' > infra.env
+          kubectl create configmap $SERVICE-infra -n $NS --from-env-file=infra.env --dry-run=client -o yaml | kubectl apply -f -
+          for m in serviceaccount configmap secret deployment service ingress hpa; do
+            kubectl apply -f rendered/$m.yaml
+          done
+          # configmap e secret não mudam o template do pod, então força o restart
+          kubectl rollout restart deployment/$SERVICE -n $NS
+          kubectl rollout status deployment/$SERVICE -n $NS --timeout=300s
+
+      - name: Smoke test pelo ALB
+        if: env.DESTROY != 'true'
+        run: |
+          for i in $(seq 1 30); do
+            ALB=$(kubectl get ingress $SERVICE -n $NS -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+            [ -n "$ALB" ] && break
+            sleep 10
+          done
+          [ -n "$ALB" ] || { echo "ingress sem endereço" >&2; exit 1; }
+          echo "ALB=$ALB" >> $GITHUB_ENV
+
+          URL="http://$ALB${{ needs.config.outputs.info_path }}"
+          for i in $(seq 1 30); do
+            if curl -sf "$URL"; then
+              echo
+              echo "### $SERVICE ($ENVIRONMENT)" >> $GITHUB_STEP_SUMMARY
+              echo "ALB: \`$ALB\`" >> $GITHUB_STEP_SUMMARY
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "$URL não respondeu" >&2
+          exit 1
+
+      # o alb muda de dns quando é recriado; stage variable vale na hora, sem redeploy do contrato
+      - name: Atualiza albHost na stage
+        if: env.DESTROY != 'true'
+        run: |
+          if ! ATUAL=$(aws apigateway get-stage --rest-api-id "$API_ID" --stage-name "$ENVIRONMENT" --query "variables.albHost" --output text 2>/dev/null); then
+            echo "stage $ENVIRONMENT ainda não existe, o contrato acha o alb quando rodar"
+            exit 0
+          fi
+          if [ "$ATUAL" == "$ALB" ]; then
+            echo "albHost já aponta para $ALB"
+            exit 0
+          fi
+          aws apigateway update-stage --rest-api-id "$API_ID" --stage-name "$ENVIRONMENT" --patch-operations "op=replace,path=/variables/albHost,value=$ALB" > /dev/null
+          echo "albHost de $ATUAL para $ALB"
+          echo "albHost atualizado para \`$ALB\`" >> $GITHUB_STEP_SUMMARY
+
+      - name: Debug pod logs
+        if: failure() && steps.cluster.outputs.exists == 'true'
+        run: |
+          kubectl get pods,ingress -n $NS -o wide || true
+          for pod in $(kubectl get pods -n $NS -l app=$SERVICE -o jsonpath='{.items[*].metadata.name}'); do
+            kubectl describe pod -n $NS "$pod" | tail -30 || true
+            kubectl logs -n $NS "$pod" --tail=200 || true
+          done
+
+      # o ingress sai primeiro pra regra deixar o alb compartilhado
+      - name: Destroy manifests
+        if: env.DESTROY == 'true' && steps.cluster.outputs.exists == 'true'
+        run: |
+          kubectl delete -f rendered/ingress.yaml --ignore-not-found --wait=true
+          kubectl delete namespace $NS --ignore-not-found --wait=true
+
+  destroy:
+    name: Terraform destroy (${{ inputs.environment }})
+    needs: [config, k8s]
+    if: ${{ !cancelled() && needs.config.outputs.destroy == 'true' && needs.k8s.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ inputs.environment }}
+
+    concurrency:
+      group: infra-${{ inputs.environment }}
+      cancel-in-progress: false
+
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Configure AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/github-actions-terraform-dev
+          aws-region: ${{ needs.config.outputs.aws_region }}
+
+      - name: Terraform Init
+        run: |
+          terraform init -reconfigure \
+            -backend-config="bucket=g52-terraform-state-dev-${{ vars.AWS_ACCOUNT_ID }}" \
+            -backend-config="key=${{ inputs.environment }}/g52-${{ needs.config.outputs.service }}-${{ inputs.environment }}/terraform.tfstate" \
+            -backend-config="region=${{ needs.config.outputs.aws_region }}"
+
+      # state vazio: ambiente nunca subiu ou já foi destruído
+      - name: Terraform Destroy
+        run: |
+          if [ -z "$(terraform state list)" ]; then
+            echo "state vazio, nada pra destruir"
+          else
+            terraform destroy -auto-approve -var-file=inventories/${{ inputs.environment }}/terraform.tfvars
+          fi

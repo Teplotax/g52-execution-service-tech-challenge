@@ -1,0 +1,24 @@
+aws_region: "us-east-1"
+app_dir: "app"
+java_version: "21"
+service: "execution-service"
+namespace: "execution"
+# rota pública usada no smoke test do deploy
+info_path: "/execution/info"
+# subnets do alb compartilhado (as mesmas do eks)
+lb_subnets: "subnet-0f8545b2a7f5196a2,subnet-0f211081d9ccab538"
+api_name: "api-g52-tech-challenge-v1"
+sonar_organization: "teplotax"
+sonar_project_key: "Teplotax_g52-execution-service-tech-challenge"
+
+# dev = develop, hom = release/*, prod = main
+environments:
+  dev:
+    destroy: false
+    eks_cluster_name: "eks-tech-challenge-dev"
+  hom:
+    destroy: true
+    eks_cluster_name: "eks-tech-challenge-hom"
+  prod:
+    destroy: true
+    eks_cluster_name: "eks-tech-challenge-prod"
