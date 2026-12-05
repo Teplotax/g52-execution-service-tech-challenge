@@ -10,6 +10,10 @@ on:
       ref:
         type: string
         default: ""
+      # vazio segue o arquivo do ambiente; "true" ou "false" força
+      destroy:
+        type: string
+        default: ""
 
 jobs:
   config:
@@ -44,7 +48,9 @@ jobs:
           for k in service namespace app_dir java_version aws_region info_path lb_subnets api_name; do
             echo "$k=$(yq ".$k" .pipes.yml)" >> $GITHUB_OUTPUT
           done
-          echo "destroy=$(yq "$E.destroy" .pipes.yml)" >> $GITHUB_OUTPUT
+          DESTROY="${{ inputs.destroy }}"
+          [ -n "$DESTROY" ] || DESTROY=$(yq "$E.destroy" .pipes.yml)
+          echo "destroy=$DESTROY" >> $GITHUB_OUTPUT
           echo "eks_cluster_name=$(yq "$E.eks_cluster_name" .pipes.yml)" >> $GITHUB_OUTPUT
           echo "db_secret_name=$(yq "$E.db_secret_name // \"\"" .pipes.yml)" >> $GITHUB_OUTPUT
 
