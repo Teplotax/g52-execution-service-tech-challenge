@@ -1,0 +1,68 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: execution-service
+  namespace: execution
+  annotations:
+    alb.ingress.kubernetes.io/group.name: "g52-${ENVIRONMENT}"
+    alb.ingress.kubernetes.io/group.order: "20"
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/subnets: "${LB_SUBNETS}"
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
+    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness
+    alb.ingress.kubernetes.io/tags: "environment=${ENVIRONMENT},sigla=g52,project=tech-challenge"
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /servicos
+            pathType: Prefix
+            backend:
+              service:
+                name: execution-service
+                port:
+                  number: 8080
+          - path: /pecas
+            pathType: Prefix
+            backend:
+              service:
+                name: execution-service
+                port:
+                  number: 8080
+          - path: /insumos
+            pathType: Prefix
+            backend:
+              service:
+                name: execution-service
+                port:
+                  number: 8080
+          - path: /estoque
+            pathType: Prefix
+            backend:
+              service:
+                name: execution-service
+                port:
+                  number: 8080
+          - path: /execucoes
+            pathType: Prefix
+            backend:
+              service:
+                name: execution-service
+                port:
+                  number: 8080
+          - path: /aquisicao
+            pathType: Prefix
+            backend:
+              service:
+                name: execution-service
+                port:
+                  number: 8080
+          - path: /execution
+            pathType: Prefix
+            backend:
+              service:
+                name: execution-service
+                port:
+                  number: 8080

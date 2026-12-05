@@ -1,0 +1,47 @@
+name: "3 - [HOM] Deploy & Promote"
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - 'release/**'
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+jobs:
+  deploy:
+    name: Deploy hom
+    if: github.event.pull_request.merged == true && github.event.pull_request.head.ref == 'develop'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: hom
+      ref: ${{ github.event.pull_request.base.ref }}
+    secrets: inherit
+
+  create:
+    name: Create PR
+    needs: deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create PR (release para main)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RELEASE="${{ github.event.pull_request.base.ref }}"
+
+          OPEN=$(gh pr list --head "$RELEASE" --base main --state open --json number --jq 'length')
+
+          if [ "$OPEN" -eq "0" ]; then
+            gh pr create --base main --head "$RELEASE" \
+              --title "Promove $RELEASE para main" \
+              --body "Promove $RELEASE para main"
+          else
+            echo "PR já existe"
+          fi

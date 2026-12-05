@@ -1,0 +1,83 @@
+name: "CI"
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Testes, cobertura e Sonar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+
+      - name: Read .pipes.yml
+        id: pipes
+        run: |
+          echo "app_dir=$(yq '.app_dir' .pipes.yml)" >> $GITHUB_OUTPUT
+          echo "java_version=$(yq '.java_version' .pipes.yml)" >> $GITHUB_OUTPUT
+          echo "sonar_organization=$(yq '.sonar_organization' .pipes.yml)" >> $GITHUB_OUTPUT
+          echo "sonar_project_key=$(yq '.sonar_project_key' .pipes.yml)" >> $GITHUB_OUTPUT
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ steps.pipes.outputs.java_version }}
+          distribution: temurin
+          cache: maven
+
+      # testes + jacoco; o build falha abaixo de 80% de linhas ou branches
+      - name: Build, testes e cobertura
+        working-directory: ${{ steps.pipes.outputs.app_dir }}
+        run: mvn -B verify --no-transfer-progress
+
+      - name: Resumo da cobertura
+        if: always()
+        working-directory: ${{ steps.pipes.outputs.app_dir }}
+        run: |
+          CSV=target/site/jacoco/jacoco.csv
+          [ -f "$CSV" ] || exit 0
+          awk -F, 'NR>1 {lm+=$8; lc+=$9; bm+=$6; bc+=$7} END {
+            printf "### Cobertura\n\n| Linhas | Branches |\n|---|---|\n| %.1f%% | %.1f%% |\n",
+              (lc+lm ? 100*lc/(lc+lm) : 100), (bc+bm ? 100*bc/(bc+bm) : 100)
+          }' "$CSV" >> $GITHUB_STEP_SUMMARY
+
+      - name: Relatório de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco
+          path: ${{ steps.pipes.outputs.app_dir }}/target/site/jacoco
+          if-no-files-found: ignore
+
+      # o plano free do sonarcloud só analisa a main; nas outras branches o passo é pulado
+      - name: SonarCloud
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          BRANCH: ${{ inputs.ref || github.ref_name }}
+        working-directory: ${{ steps.pipes.outputs.app_dir }}
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::warning::SONAR_TOKEN não configurado, análise do SonarCloud pulada"
+            exit 0
+          fi
+          if [ "$BRANCH" != "main" ]; then
+            echo "::notice::SonarCloud só roda na main, branch $BRANCH pulada"
+            exit 0
+          fi
+          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar --no-transfer-progress \
+            -Dsonar.organization=${{ steps.pipes.outputs.sonar_organization }} \
+            -Dsonar.projectKey=${{ steps.pipes.outputs.sonar_project_key }} \
+            -Dsonar.qualitygate.wait=true

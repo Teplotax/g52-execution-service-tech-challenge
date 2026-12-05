@@ -1,0 +1,41 @@
+name: "1 - [FEAT] Build & PR"
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
+
+  pr:
+    name: Create PR
+    needs: ci
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create PR if it doesn't exist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="${{ github.ref_name }}"
+
+          OPEN=$(gh pr list --head "$BRANCH" --base develop --state open --json number --jq 'length')
+
+          if [ "$OPEN" -eq "0" ]; then
+            gh pr create --base develop --head "$BRANCH" \
+              --title "$BRANCH para develop" \
+              --body "PR aberto pelo workflow 1"
+          else
+            echo "PR já existe"
+          fi
