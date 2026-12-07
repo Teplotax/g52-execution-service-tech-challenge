@@ -15,6 +15,40 @@ management:
     health:
       probes:
         enabled: true
+  # smtp é opcional: sem MAIL_HOST o link de aquisição só vai para o log
+  health:
+    mail:
+      enabled: false
 
 app:
   ambiente: ${ENVIRONMENT:local}
+  preco-hora: 70.00
+  security:
+    enabled: ${AUTH_ENABLED:true}
+    jwt:
+      jwk-set-uri: ${JWT_JWK_SET_URI:}
+      issuer: ${JWT_ISSUER:g52-lambda-auth}
+      audience: ${JWT_AUDIENCE:tech-challenge-api}
+  aws:
+    region: ${AWS_REGION:us-east-1}
+  dynamodb:
+    endpoint: ${DYNAMODB_ENDPOINT:}
+    # nomes das tabelas vêm do configmap gerado pelo terraform
+    tabelas:
+      catalogo: ${DYNAMODB_TABELA_CATALOGO:g52-execution-catalogo-local}
+      execucoes: ${DYNAMODB_TABELA_EXECUCOES:g52-execution-execucoes-local}
+      mensagens: ${DYNAMODB_TABELA_MENSAGENS:g52-execution-mensagens-local}
+  seed:
+    carregar: ${SEED_CARREGAR:true}
+  filas:
+    consumir: ${SQS_CONSUMIR:true}
+    entrada: ${SQS_FILA_ENTRADA:}
+    os: ${SQS_FILA_OS:}
+  outbox:
+    publicar: ${OUTBOX_PUBLICAR:true}
+    intervalo-ms: 1000
+    lote: 10
+  aquisicao:
+    base-url: ${API_BASE_URL:}
+    validade-horas: ${AQUISICAO_VALIDADE_HORAS:120}
+    destinatario: ${AQUISICAO_EMAIL:almoxarifado@teplocar.com.br}
