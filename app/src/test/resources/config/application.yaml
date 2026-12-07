@@ -1,0 +1,9 @@
+app:
+  security:
+    enabled: false
+  filas:
+    consumir: false
+  outbox:
+    publicar: false
+  aquisicao:
+    base-url: http://localhost

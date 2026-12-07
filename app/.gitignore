@@ -3,3 +3,6 @@ target/
 *.iml
 .vscode/
 .mvn/wrapper/maven-wrapper.jar
+
+# dynamodb local dos testes
+dynamodb-local-metadata.json
