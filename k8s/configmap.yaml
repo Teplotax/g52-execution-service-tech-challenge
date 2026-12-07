@@ -9,6 +9,7 @@ data:
   ENVIRONMENT: "${ENVIRONMENT}"
   AWS_REGION: "${AWS_REGION}"
   JWT_JWK_SET_URI: "${JWT_JWK_SET_URI}"
+  API_BASE_URL: "${API_BASE_URL}"
   JWT_ISSUER: "g52-lambda-auth"
   JWT_AUDIENCE: "tech-challenge-api"
   DB_HOST: "${DB_HOST}"

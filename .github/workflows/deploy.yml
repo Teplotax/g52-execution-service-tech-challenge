@@ -188,7 +188,7 @@ jobs:
       LB_SUBNETS: ${{ needs.config.outputs.lb_subnets }}
       NEW_RELIC_LICENSE_KEY: ${{ secrets.NEW_RELIC_LICENSE_KEY }}
       NEW_RELIC_AGENT_ENABLED: ${{ secrets.NEW_RELIC_LICENSE_KEY != '' }}
-      ENVSUBST_VARS: "$APP_IMAGE $ROLE_ARN $ENVIRONMENT $AWS_REGION $LB_SUBNETS $JWT_JWK_SET_URI $DB_HOST $DB_PORT $DB_NAME $DB_USERNAME $DB_PASSWORD $NEW_RELIC_LICENSE_KEY $NEW_RELIC_AGENT_ENABLED"
+      ENVSUBST_VARS: "$APP_IMAGE $ROLE_ARN $ENVIRONMENT $AWS_REGION $LB_SUBNETS $JWT_JWK_SET_URI $API_BASE_URL $DB_HOST $DB_PORT $DB_NAME $DB_USERNAME $DB_PASSWORD $NEW_RELIC_LICENSE_KEY $NEW_RELIC_AGENT_ENABLED"
       MANIFESTS: "namespace serviceaccount configmap secret deployment service ingress hpa"
 
     steps:
@@ -227,6 +227,7 @@ jobs:
             exit 1
           fi
           echo "API_ID=$API_ID" >> $GITHUB_ENV
+          echo "API_BASE_URL=https://$API_ID.execute-api.$AWS_REGION.amazonaws.com/$ENVIRONMENT" >> $GITHUB_ENV
           echo "JWT_JWK_SET_URI=https://$API_ID.execute-api.$AWS_REGION.amazonaws.com/$ENVIRONMENT/.well-known/jwks.json" >> $GITHUB_ENV
 
       - name: Read DB credentials

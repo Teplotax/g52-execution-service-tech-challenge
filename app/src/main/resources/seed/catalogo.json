@@ -1,0 +1,2993 @@
+{
+  "servicos": [
+    {
+      "id": 1,
+      "nome": "Troca de óleo do motor",
+      "horasTecnicas": 0.75,
+      "pecas": [
+        {
+          "tipoPeca": "FILTRO_OLEO",
+          "quantidade": 1
+        }
+      ],
+      "insumos": [
+        "OLEO_MOTOR"
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "Troca de filtro de combustível",
+      "horasTecnicas": 0.5,
+      "pecas": [
+        {
+          "tipoPeca": "FILTRO_COMBUSTIVEL",
+          "quantidade": 1
+        }
+      ],
+      "insumos": []
+    },
+    {
+      "id": 3,
+      "nome": "Limpeza de bicos injetores",
+      "horasTecnicas": 2.0,
+      "pecas": [],
+      "insumos": [
+        "DESENGRAXANTE",
+        "LIMPA_CONTATO"
+      ]
+    },
+    {
+      "id": 4,
+      "nome": "Troca de pastilhas de freio",
+      "horasTecnicas": 1.0,
+      "pecas": [
+        {
+          "tipoPeca": "PASTILHA_FREIO",
+          "quantidade": 1
+        }
+      ],
+      "insumos": []
+    },
+    {
+      "id": 5,
+      "nome": "Troca de discos de freio",
+      "horasTecnicas": 1.5,
+      "pecas": [
+        {
+          "tipoPeca": "DISCO_FREIO",
+          "quantidade": 2
+        }
+      ],
+      "insumos": []
+    },
+    {
+      "id": 6,
+      "nome": "Sangria do sistema de freio",
+      "horasTecnicas": 1.0,
+      "pecas": [],
+      "insumos": [
+        "FLUIDO_FREIO"
+      ]
+    },
+    {
+      "id": 7,
+      "nome": "Troca de fluido de freio",
+      "horasTecnicas": 0.75,
+      "pecas": [],
+      "insumos": [
+        "FLUIDO_FREIO"
+      ]
+    },
+    {
+      "id": 8,
+      "nome": "Troca de correia dentada",
+      "horasTecnicas": 3.0,
+      "pecas": [
+        {
+          "tipoPeca": "CORREIA_DENTADA",
+          "quantidade": 1
+        },
+        {
+          "tipoPeca": "TENSOR_CORREIA",
+          "quantidade": 1
+        }
+      ],
+      "insumos": [
+        "GRAXA"
+      ]
+    },
+    {
+      "id": 9,
+      "nome": "Troca de lâmpada do farol",
+      "horasTecnicas": 0.3,
+      "pecas": [
+        {
+          "tipoPeca": "LAMPADA_LUZ_BAIXA",
+          "quantidade": 1
+        }
+      ],
+      "insumos": []
+    }
+  ],
+  "pecas": [
+    {
+      "sku": "FILTRO_OLEO_001",
+      "ean": "7891342010177",
+      "nome": "Filtro de Óleo Motor Universal",
+      "preco": 32.9,
+      "estoque": 80,
+      "estoqueMinimo": 20,
+      "tipoPeca": "FILTRO_OLEO",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 1,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 1,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 1,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 1,
+          "anoInicio": 2007,
+          "anoFim": 2024
+        }
+      ]
+    },
+    {
+      "sku": "FILTRO_COMB_001",
+      "ean": "7891342020176",
+      "nome": "Filtro de Combustível Universal",
+      "preco": 28.5,
+      "estoque": 60,
+      "estoqueMinimo": 15,
+      "tipoPeca": "FILTRO_COMBUSTIVEL",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 1,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 1,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 1,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 1,
+          "anoInicio": 2007,
+          "anoFim": 2017
+        }
+      ]
+    },
+    {
+      "sku": "PASTILHA_FREIO_001",
+      "ean": "7891342030175",
+      "nome": "Pastilha de Freio Dianteira (jogo)",
+      "preco": 89.9,
+      "estoque": 40,
+      "estoqueMinimo": 10,
+      "tipoPeca": "PASTILHA_FREIO",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 1,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 1,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 1,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 1,
+          "anoInicio": 2007,
+          "anoFim": 2017
+        }
+      ]
+    },
+    {
+      "sku": "DISCO_FREIO_001",
+      "ean": "7891342040174",
+      "nome": "Disco de Freio Dianteiro (unidade)",
+      "preco": 149.9,
+      "estoque": 30,
+      "estoqueMinimo": 8,
+      "tipoPeca": "DISCO_FREIO",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 2,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 2,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 2,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 2,
+          "anoInicio": 2007,
+          "anoFim": 2017
+        }
+      ]
+    },
+    {
+      "sku": "CORREIA_DENT_001",
+      "ean": "7891342050173",
+      "nome": "Correia Dentada Universal",
+      "preco": 95.0,
+      "estoque": 25,
+      "estoqueMinimo": 8,
+      "tipoPeca": "CORREIA_DENTADA",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 1,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 1,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 1,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 1,
+          "anoInicio": 2007,
+          "anoFim": 2017
+        }
+      ]
+    },
+    {
+      "sku": "TENSOR_CORREIA_001",
+      "ean": "7891342060172",
+      "nome": "Tensor de Correia Dentada",
+      "preco": 75.0,
+      "estoque": 20,
+      "estoqueMinimo": 6,
+      "tipoPeca": "TENSOR_CORREIA",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 1,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 1,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 1,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 1,
+          "anoInicio": 2007,
+          "anoFim": 2017
+        }
+      ]
+    },
+    {
+      "sku": "FILTRO_OLEO_002",
+      "ean": "7891342070171",
+      "nome": "Filtro de Óleo Motor Universal",
+      "preco": 32.9,
+      "estoque": 80,
+      "estoqueMinimo": 20,
+      "tipoPeca": "FILTRO_OLEO",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    },
+    {
+      "sku": "FILTRO_COMB_002",
+      "ean": "7891342080170",
+      "nome": "Filtro de Combustível Universal",
+      "preco": 28.5,
+      "estoque": 60,
+      "estoqueMinimo": 15,
+      "tipoPeca": "FILTRO_COMBUSTIVEL",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    },
+    {
+      "sku": "PASTILHA_FREIO_002",
+      "ean": "7891342090179",
+      "nome": "Pastilha de Freio Dianteira (jogo)",
+      "preco": 89.9,
+      "estoque": 40,
+      "estoqueMinimo": 10,
+      "tipoPeca": "PASTILHA_FREIO",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    },
+    {
+      "sku": "DISCO_FREIO_002",
+      "ean": "7891342100175",
+      "nome": "Disco de Freio Dianteiro (unidade)",
+      "preco": 149.9,
+      "estoque": 30,
+      "estoqueMinimo": 8,
+      "tipoPeca": "DISCO_FREIO",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    },
+    {
+      "sku": "CORREIA_DENT_002",
+      "ean": "7891342110174",
+      "nome": "Correia Dentada Universal",
+      "preco": 95.0,
+      "estoque": 25,
+      "estoqueMinimo": 8,
+      "tipoPeca": "CORREIA_DENTADA",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    },
+    {
+      "sku": "TENSOR_CORREIA_002",
+      "ean": "7891342120173",
+      "nome": "Tensor de Correia Dentada",
+      "preco": 75.0,
+      "estoque": 20,
+      "estoqueMinimo": 6,
+      "tipoPeca": "TENSOR_CORREIA",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    },
+    {
+      "sku": "LAMPADA_FAROL_001",
+      "ean": "7891342130172",
+      "nome": "Lâmpada de Farol H7 Luz Baixa",
+      "preco": 24.0,
+      "estoque": 100,
+      "estoqueMinimo": 20,
+      "tipoPeca": "LAMPADA_LUZ_BAIXA",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    }
+  ],
+  "insumos": [
+    {
+      "sku": "OLEO_MOTOR_5W30",
+      "ean": "5011987860575",
+      "nome": "Óleo de Motor 5W-30 Semissintético 1L",
+      "preco": 38.0,
+      "estoque": 200,
+      "estoqueMinimo": 40,
+      "tipoInsumo": "OLEO_MOTOR",
+      "quantidadeEmbalagem": 1.0,
+      "unidadeDeMedida": "L",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 4,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 4,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 4,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 4,
+          "anoInicio": 2007,
+          "anoFim": 2017
+        }
+      ]
+    },
+    {
+      "sku": "FLUIDO_FREIO_DOT4",
+      "ean": "7891106010016",
+      "nome": "Fluido de Freio DOT 4 500ml",
+      "preco": 22.0,
+      "estoque": 100,
+      "estoqueMinimo": 20,
+      "tipoInsumo": "FLUIDO_FREIO",
+      "quantidadeEmbalagem": 0.5,
+      "unidadeDeMedida": "L",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 1,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 1,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 1,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 1,
+          "anoInicio": 2007,
+          "anoFim": 2017
+        }
+      ]
+    },
+    {
+      "sku": "DESENGRAXANTE_001",
+      "ean": "7896007512348",
+      "nome": "Desengraxante Automotivo 500ml",
+      "preco": 18.0,
+      "estoque": 80,
+      "estoqueMinimo": 15,
+      "tipoInsumo": "DESENGRAXANTE",
+      "quantidadeEmbalagem": 0.5,
+      "unidadeDeMedida": "L",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 1,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 1,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 1,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 1,
+          "anoInicio": 2007,
+          "anoFim": 2017
+        }
+      ]
+    },
+    {
+      "sku": "LIMPA_CONTATO_001",
+      "ean": "7896007512348",
+      "nome": "Limpa Contato Elétrico 300ml",
+      "preco": 24.0,
+      "estoque": 60,
+      "estoqueMinimo": 10,
+      "tipoInsumo": "LIMPA_CONTATO",
+      "quantidadeEmbalagem": 0.3,
+      "unidadeDeMedida": "L",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 1,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 1,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 1,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 1,
+          "anoInicio": 2007,
+          "anoFim": 2017
+        }
+      ]
+    },
+    {
+      "sku": "GRAXA_001",
+      "ean": "7896007512348",
+      "nome": "Graxa de Uso Geral 200g",
+      "preco": 15.0,
+      "estoque": 50,
+      "estoqueMinimo": 10,
+      "tipoInsumo": "GRAXA",
+      "quantidadeEmbalagem": 0.2,
+      "unidadeDeMedida": "L",
+      "aplicacoes": [
+        {
+          "modeloId": 1,
+          "modelo": "Corolla",
+          "quantidade": 1,
+          "anoInicio": 2014,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 4,
+          "modelo": "Civic",
+          "quantidade": 1,
+          "anoInicio": 2012,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 7,
+          "modelo": "Gol",
+          "quantidade": 1,
+          "anoInicio": 2008,
+          "anoFim": 2024
+        },
+        {
+          "modeloId": 10,
+          "modelo": "Spacefox",
+          "quantidade": 1,
+          "anoInicio": 2007,
+          "anoFim": 2017
+        }
+      ]
+    },
+    {
+      "sku": "OLEO_MOTOR_15W40",
+      "ean": "5011987860575",
+      "nome": "Óleo de Motor 15W-40 Semissintético 1L",
+      "preco": 38.0,
+      "estoque": 200,
+      "estoqueMinimo": 40,
+      "tipoInsumo": "OLEO_MOTOR",
+      "quantidadeEmbalagem": 1.0,
+      "unidadeDeMedida": "L",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 4,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    },
+    {
+      "sku": "FLUIDO_FREIO_DOT5",
+      "ean": "7891106010016",
+      "nome": "Fluido de Freio DOT 5 500ml",
+      "preco": 22.0,
+      "estoque": 100,
+      "estoqueMinimo": 20,
+      "tipoInsumo": "FLUIDO_FREIO",
+      "quantidadeEmbalagem": 0.5,
+      "unidadeDeMedida": "L",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    },
+    {
+      "sku": "DESENGRAXANTE_002",
+      "ean": "7896007512348",
+      "nome": "Desengraxante Automotivo 500ml",
+      "preco": 18.0,
+      "estoque": 80,
+      "estoqueMinimo": 15,
+      "tipoInsumo": "DESENGRAXANTE",
+      "quantidadeEmbalagem": 0.5,
+      "unidadeDeMedida": "L",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    },
+    {
+      "sku": "LIMPA_CONTATO_002",
+      "ean": "7896007512348",
+      "nome": "Limpa Contato Elétrico 300ml",
+      "preco": 24.0,
+      "estoque": 60,
+      "estoqueMinimo": 10,
+      "tipoInsumo": "LIMPA_CONTATO",
+      "quantidadeEmbalagem": 0.3,
+      "unidadeDeMedida": "L",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    },
+    {
+      "sku": "GRAXA_002",
+      "ean": "7896007512348",
+      "nome": "Graxa de Uso Geral 200g",
+      "preco": 15.0,
+      "estoque": 50,
+      "estoqueMinimo": 10,
+      "tipoInsumo": "GRAXA",
+      "quantidadeEmbalagem": 0.2,
+      "unidadeDeMedida": "L",
+      "aplicacoes": [
+        {
+          "modeloId": 2,
+          "modelo": "Hilux",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 3,
+          "modelo": "Yaris",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 5,
+          "modelo": "HR-V",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 6,
+          "modelo": "Fit",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 8,
+          "modelo": "Polo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 9,
+          "modelo": "Tiguan",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 11,
+          "modelo": "Onix",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 12,
+          "modelo": "Tracker",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 13,
+          "modelo": "S10",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 14,
+          "modelo": "Ka",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 15,
+          "modelo": "Ranger",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 16,
+          "modelo": "EcoSport",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 17,
+          "modelo": "Argo",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 18,
+          "modelo": "Pulse",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 19,
+          "modelo": "Strada",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 20,
+          "modelo": "HB20",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 21,
+          "modelo": "Creta",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 22,
+          "modelo": "Tucson",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 23,
+          "modelo": "Kwid",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 24,
+          "modelo": "Sandero",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 25,
+          "modelo": "Duster",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 26,
+          "modelo": "Kicks",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 27,
+          "modelo": "Frontier",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 28,
+          "modelo": "Versa",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 29,
+          "modelo": "Serie 3",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 30,
+          "modelo": "Serie 5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        },
+        {
+          "modeloId": 31,
+          "modelo": "X5",
+          "quantidade": 1,
+          "anoInicio": 1990,
+          "anoFim": 2026
+        }
+      ]
+    }
+  ]
+}
