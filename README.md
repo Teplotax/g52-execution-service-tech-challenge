@@ -15,6 +15,30 @@ A arquitetura completa, a saga e o contrato das mensagens estão em [`g52-app-te
 | Kubernetes | Namespace `execution` no cluster `eks-tech-challenge-<ambiente>`, exposto pelo ALB compartilhado (`group.order` 20) |
 | Rotas no ALB | `/servicos`, `/pecas`, `/insumos`, `/estoque`, `/execucoes` e `/aquisicao`, além de `/execution/info` |
 
+## Rotas
+
+Todas exigem o JWT da Lambda de autenticação com role `ADMIN`, menos `/aquisicao`, que é o link enviado ao setor de compras e vale pelo token HMAC.
+
+| Rota | Uso |
+|---|---|
+| `POST, GET /servicos`, `GET, PUT, DELETE /servicos/{id}` | Serviços, com horas técnicas, tipos de peça e insumos |
+| `POST, GET /pecas` (filtro `tipoPeca`), `GET, PUT, DELETE /pecas/{sku}` | Peças |
+| `POST, GET /insumos` (filtro `tipoInsumo`), `GET, PUT, DELETE /insumos/{sku}` | Insumos, com embalagem e unidade de medida |
+| `POST /pecas/{sku}/aplicacoes`, `DELETE /pecas/{sku}/aplicacoes/{modeloId}/{anoInicio}` (o mesmo em `/insumos`) | Modelos e anos em que o item serve |
+| `GET /estoque` (filtro `abaixoDoMinimo`), `GET /estoque/ean/{ean}`, `POST /estoque/entrada` e `/estoque/saida` | Saldo, reservado e disponível; a saída só usa o disponível |
+| `GET /execucoes` (filtro `status`, padrão `NA_FILA` e `EM_EXECUCAO`) e `GET /execucoes/{osId}` | Fila de execução |
+| `POST /execucoes/{osId}/diagnostico`, `/iniciar` e `/finalizar` | Ações do mecânico |
+| `GET, POST /aquisicao/{osId}?token=...` | Confirmação ou recusa da compra dos itens que faltam |
+
+## Saga e dados
+
+- Comandos recebidos: `IniciarDiagnostico`, `ReservarItens`, `LiberarParaExecucao`, `LiberarReservas`, `CancelarExecucao` e `EncerrarDiagnostico`. As respostas vão para a outbox e dali para `g52-os-saga-replies`.
+- Cada passo grava a execução, o estoque, a resposta e o ID da mensagem recebida numa única `TransactWriteItems`. Mensagem repetida é descartada; a execução tem lock otimista por versão.
+- O diagnóstico escolhe, para cada tipo de peça e insumo do serviço, o item que serve no modelo e ano do veículo, preferindo o que tem saldo. Peça usa a quantidade do serviço; insumo usa a da aplicação.
+- Na reserva, se faltar qualquer item nada é reservado: a execução fica `AGUARDANDO_AQUISICAO` e compras recebe o link por e-mail (sem SMTP, o link vai para o log). A confirmação dá entrada só no que falta e reserva tudo.
+- A finalização dá baixa no estoque reservado. As compensações devolvem as reservas e sempre respondem, mesmo sem nada para desfazer.
+- O catálogo inicial (`app/src/main/resources/seed/catalogo.json`) é carregado na subida, só com o que ainda não existe.
+
 ## Estrutura
 
 | Pasta | Conteúdo |
@@ -58,10 +82,17 @@ Com `destroy: true` no `.pipes.yml`, o mesmo fluxo remove os manifestos e depois
 ```bash
 cd app
 ./mvnw verify
-./mvnw spring-boot:run
 ```
 
-O relatório de cobertura fica em `app/target/site/jacoco/index.html`. A aplicação sobe na porta 8080, e `GET /execution/info` devolve o nome do serviço e o ambiente.
+Os testes usam o DynamoDB Local embutido, com as mesmas tabelas e índices do Terraform, sem Docker. O relatório de cobertura fica em `app/target/site/jacoco/index.html`.
+
+Para subir a aplicação é preciso ter as tabelas: as de dev na AWS (`DYNAMODB_TABELA_CATALOGO`, `DYNAMODB_TABELA_EXECUCOES` e `DYNAMODB_TABELA_MENSAGENS`) ou um DynamoDB Local em `DYNAMODB_ENDPOINT`. Sem a Lambda e sem o SQS:
+
+```bash
+AUTH_ENABLED=false SQS_CONSUMIR=false OUTBOX_PUBLICAR=false ./mvnw spring-boot:run
+```
+
+A aplicação sobe na porta 8080, e `GET /execution/info` devolve o nome do serviço e o ambiente.
 
 ## Repositórios do projeto
 
