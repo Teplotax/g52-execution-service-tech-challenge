@@ -10,7 +10,7 @@ output "role_arn" {
 output "config" {
   value = merge(
     {
-      SQS_FILA_ENTRADA = aws_sqs_queue.entrada.name
+      SQS_FILA_ENTRADA = local.fila_entrada
     },
     { for chave, nome in local.filas_destino : "SQS_FILA_${upper(chave)}" => nome },
     local.config_extra
