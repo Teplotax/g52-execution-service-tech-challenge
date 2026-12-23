@@ -10,7 +10,7 @@ A arquitetura completa, a saga e o contrato das mensagens estão em [`g52-app-te
 |---|---|
 | Aplicação | Java 21 e Spring Boot 4, em `app/` |
 | Banco | DynamoDB on-demand, com as tabelas `g52-execution-catalogo`, `g52-execution-execucoes` e `g52-execution-mensagens`, criadas pelo Terraform deste repositório. |
-| Fila de entrada | `g52-execution-commands-<ambiente>`, com DLQ e `maxReceiveCount` 5 |
+| Fila de entrada | `g52-execution-commands-<ambiente>`, com DLQ e `maxReceiveCount` 5, criada pelo `g52-infra-sqs-tech-challenge` |
 | Envia para | `g52-os-saga-replies` |
 | Kubernetes | Namespace `execution` no cluster `eks-tech-challenge-<ambiente>`, exposto pelo ALB compartilhado (`group.order` 20) |
 | Rotas no ALB | `/servicos`, `/pecas`, `/insumos`, `/estoque`, `/execucoes` e `/aquisicao`, além de `/execution/info` |
@@ -44,7 +44,7 @@ Todas exigem o JWT da Lambda de autenticação com role `ADMIN`, menos `/aquisic
 | Pasta | Conteúdo |
 |---|---|
 | `app/` | Código, testes e Dockerfile (com o agente do New Relic) |
-| `infra/` | Terraform do serviço: ECR, role IRSA, fila de entrada com DLQ e as tabelas DynamoDB. Um `terraform.tfvars` por ambiente em `infra/inventories` |
+| `infra/` | Terraform do serviço: ECR, role IRSA (com permissão nas filas pelo nome) e as tabelas DynamoDB. Um `terraform.tfvars` por ambiente em `infra/inventories` |
 | `k8s/` | Namespace, service account, ConfigMap, Secret, Deployment, Service, Ingress e HPA |
 | `.pipes.yml` | Configuração das pipelines e flag `destroy` de cada ambiente |
 
@@ -103,6 +103,7 @@ A aplicação sobe na porta 8080, e `GET /execution/info` devolve o nome do serv
 | [g52-execution-service-tech-challenge](https://github.com/Teplotax/g52-execution-service-tech-challenge) | Execution Service |
 | [g52-infra-eks-tech-challenge](https://github.com/Teplotax/g52-infra-eks-tech-challenge) | Cluster EKS e observabilidade |
 | [g52-infra-rds-tech-challenge](https://github.com/Teplotax/g52-infra-rds-tech-challenge) | Banco do OS Service |
+| [g52-infra-sqs-tech-challenge](https://github.com/Teplotax/g52-infra-sqs-tech-challenge) | Filas SQS e DLQs de todos os serviços |
 | [g52-infra-gateway-tech-challenge](https://github.com/Teplotax/g52-infra-gateway-tech-challenge) | REST API do API Gateway |
 | [g52-api-tech-challenge-v1-ext](https://github.com/Teplotax/g52-api-tech-challenge-v1-ext) | Contrato OpenAPI |
 | [g52-lambda-tech-challenge](https://github.com/Teplotax/g52-lambda-tech-challenge) | Autenticação |
