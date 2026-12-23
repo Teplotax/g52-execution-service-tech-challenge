@@ -64,7 +64,7 @@ jobs:
     secrets: inherit
 
   infra:
-    name: Terraform apply (${{ inputs.environment }})
+    name: Terraform apply
     needs: [config, ci]
     if: needs.config.outputs.destroy != 'true'
     runs-on: ubuntu-latest
@@ -166,7 +166,7 @@ jobs:
           echo "image=$IMAGE" >> $GITHUB_OUTPUT
 
   k8s:
-    name: Kubernetes (${{ inputs.environment }})
+    name: Kubernetes
     needs: [config, infra, build]
     if: ${{ !cancelled() && (needs.config.outputs.destroy == 'true' || needs.build.result == 'success') }}
     runs-on: ubuntu-latest
@@ -271,7 +271,7 @@ jobs:
           done
           # configmap e secret não mudam o template do pod, então força o restart
           kubectl rollout restart deployment/$SERVICE -n $NS
-          kubectl rollout status deployment/$SERVICE -n $NS --timeout=300s
+          kubectl rollout status deployment/$SERVICE -n $NS --timeout=420s
 
       - name: Smoke test pelo ALB
         if: env.DESTROY != 'true'
@@ -330,7 +330,7 @@ jobs:
           kubectl delete namespace $NS --ignore-not-found --wait=true
 
   destroy:
-    name: Terraform destroy (${{ inputs.environment }})
+    name: Terraform destroy
     needs: [config, k8s]
     if: ${{ !cancelled() && needs.config.outputs.destroy == 'true' && needs.k8s.result == 'success' }}
     runs-on: ubuntu-latest
