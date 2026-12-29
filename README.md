@@ -21,14 +21,31 @@ Todas exigem o JWT da Lambda de autenticação com role `ADMIN`, menos `/aquisic
 
 | Rota | Uso |
 |---|---|
-| `POST, GET /servicos`, `GET, PUT, DELETE /servicos/{id}` | Serviços, com horas técnicas, tipos de peça e insumos |
-| `POST, GET /pecas` (filtro `tipoPeca`), `GET, PUT, DELETE /pecas/{sku}` | Peças |
-| `POST, GET /insumos` (filtro `tipoInsumo`), `GET, PUT, DELETE /insumos/{sku}` | Insumos, com embalagem e unidade de medida |
+| `POST, GET /servicos` (filtro `nome`), `GET, PUT, DELETE /servicos/{id}` | Serviços, com horas técnicas, tipos de peça e insumos |
+| `POST, GET /pecas` (filtros `tipoPeca`, `nome`, `modeloId` e `ano`), `GET, PUT, DELETE /pecas/{sku}` | Peças |
+| `POST, GET /insumos` (filtros `tipoInsumo`, `nome`, `modeloId` e `ano`), `GET, PUT, DELETE /insumos/{sku}` | Insumos, com embalagem e unidade de medida |
 | `POST /pecas/{sku}/aplicacoes`, `DELETE /pecas/{sku}/aplicacoes/{modeloId}/{anoInicio}` (o mesmo em `/insumos`) | Modelos e anos em que o item serve |
 | `GET /estoque` (filtro `abaixoDoMinimo`), `GET /estoque/ean/{ean}`, `POST /estoque/entrada` e `/estoque/saida` | Saldo, reservado e disponível; a saída só usa o disponível |
 | `GET /execucoes` (filtro `status`, padrão `NA_FILA` e `EM_EXECUCAO`) e `GET /execucoes/{osId}` | Fila de execução |
 | `POST /execucoes/{osId}/diagnostico`, `/iniciar` e `/finalizar` | Ações do mecânico |
 | `GET, POST /aquisicao/{osId}?token=...` | Confirmação ou recusa da compra dos itens que faltam |
+
+As listagens de `/servicos`, `/pecas`, `/insumos` e `/estoque` são paginadas (`page` e `size`, padrão 20 e máximo 100).
+
+## Catálogo inicial
+
+O arquivo `app/src/main/resources/seed/catalogo.json` tem 32 serviços, 91 peças e 26 insumos, com aplicações para os 63 modelos do OS Service. Todo serviço tem peça e insumo para todo modelo, dentro dos anos em que ele foi vendido, e um teste confere isso.
+
+- É carregado na subida, uma vez por versão do arquivo, só com o que ainda não existe. Item removido pela API não volta no próximo restart, e o saldo nunca é sobrescrito.
+- Os IDs dos modelos são os das migrations do OS Service (`V2__seed.sql` e `V6__mais_modelos.sql`). Modelo novo entra nos dois.
+
+O estoque tem faltas de propósito, para demonstrar `AGUARDANDO_AQUISICAO` com os veículos de exemplo:
+
+| Veículo | Serviço | Situação |
+|---|---|---|
+| Corolla 2020 (`ABC1A23`) e Civic 2019 (`DEF2B34`) | 19, troca do radiador | Radiador sem saldo |
+| Corolla 2020 (`ABC1A23`) e Civic 2019 (`DEF2B34`) | 14, amortecedores dianteiros | Tem 1, precisa de 2 |
+| Gol 2021 (`GHI3C45`) e Spacefox 2011 (`JKL4D56`) | 27, kit de embreagem | Kit sem saldo |
 
 ## Saga e dados
 
@@ -37,7 +54,6 @@ Todas exigem o JWT da Lambda de autenticação com role `ADMIN`, menos `/aquisic
 - O diagnóstico escolhe, para cada tipo de peça e insumo do serviço, o item que serve no modelo e ano do veículo, preferindo o que tem saldo. Peça usa a quantidade do serviço; insumo usa a da aplicação.
 - Na reserva, se faltar qualquer item nada é reservado: a execução fica `AGUARDANDO_AQUISICAO` e compras recebe o link por e-mail (sem SMTP, o link vai para o log). A confirmação dá entrada só no que falta e reserva tudo.
 - A finalização dá baixa no estoque reservado. As compensações devolvem as reservas e sempre respondem, mesmo sem nada para desfazer.
-- O catálogo inicial (`app/src/main/resources/seed/catalogo.json`) é carregado na subida, só com o que ainda não existe.
 
 ## Estrutura
 
