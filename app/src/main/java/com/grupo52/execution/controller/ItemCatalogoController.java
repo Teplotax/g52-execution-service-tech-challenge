@@ -1,17 +1,19 @@
 package com.grupo52.execution.controller;
 
+import com.grupo52.execution.domain.FiltroProduto;
 import com.grupo52.execution.domain.Produto;
 import com.grupo52.execution.domain.enums.TipoItem;
 import com.grupo52.execution.dto.request.AplicacaoRequest;
 import com.grupo52.execution.dto.request.AtualizarItemRequest;
 import com.grupo52.execution.dto.response.ItemResponse;
+import com.grupo52.execution.dto.response.PagedResponse;
 import com.grupo52.execution.usecase.CatalogoUseCase;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.util.List;
 
 // o que é igual em /pecas e /insumos; muda só o tipo
+// quem recebe @Valid não pode ser sobrescrito, por isso atualizarItem e incluirAplicacao
 abstract class ItemCatalogoController {
 
     protected final CatalogoUseCase useCase;
@@ -22,8 +24,9 @@ abstract class ItemCatalogoController {
         this.tipo = tipo;
     }
 
-    protected List<ItemResponse> listar(String categoria) {
-        return useCase.listar(tipo, categoria).stream().map(ItemResponse::resumo).toList();
+    protected PagedResponse<ItemResponse> listar(Enum<?> categoria, String nome, Long modeloId, Integer ano, int page, int size) {
+        var filtro = new FiltroProduto(tipo, categoria == null ? null : categoria.name(), nome, modeloId, ano);
+        return PagedResponse.of(useCase.listar(filtro), page, size, ItemResponse::resumo);
     }
 
     protected ItemResponse buscar(String sku) {
@@ -36,7 +39,7 @@ abstract class ItemCatalogoController {
         return ResponseEntity.created(location).body(ItemResponse.detalhe(criado));
     }
 
-    protected ItemResponse atualizar(String sku, AtualizarItemRequest request) {
+    protected ItemResponse atualizarItem(String sku, AtualizarItemRequest request) {
         return ItemResponse.detalhe(useCase.atualizar(request.toDomain(tipo, sku)));
     }
 
@@ -45,7 +48,7 @@ abstract class ItemCatalogoController {
         return ResponseEntity.noContent().build();
     }
 
-    protected ItemResponse adicionarAplicacao(String sku, AplicacaoRequest request) {
+    protected ItemResponse incluirAplicacao(String sku, AplicacaoRequest request) {
         return ItemResponse.detalhe(useCase.adicionarAplicacao(tipo, sku, request.toDomain()));
     }
 

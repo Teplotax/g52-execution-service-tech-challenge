@@ -40,6 +40,7 @@ public class CatalogoGateway {
     private static final String APLICACAO = "APLICACAO#";
     private static final String CONTADOR = "CONTADOR#SERVICO";
     private static final String EAN = "EAN#";
+    private static final String SEED = "CONFIG#SEED";
 
     private final DynamoDbClient dynamo;
     private final Tabelas tabelas;
@@ -232,11 +233,11 @@ public class CatalogoGateway {
         }
     }
 
-    // aplicações de uma categoria para o modelo; quem chama filtra o ano
+    // aplicações do modelo, de uma categoria ou de todas (null); quem chama filtra o ano
     public List<Aplicavel> aplicaveis(Long modeloId, TipoItem tipo, String categoria) {
         return consultar(QueryRequest.builder().tableName(tabelas.catalogo()).indexName("gsi2")
                 .keyConditionExpression("gsi2pk = :m AND begins_with(gsi2sk, :c)")
-                .expressionAttributeValues(Map.of(":m", s("MODELO#" + modeloId), ":c", s(tipo + "#" + categoria + "#")))
+                .expressionAttributeValues(Map.of(":m", s("MODELO#" + modeloId), ":c", s(tipo + "#" + (categoria == null ? "" : categoria + "#"))))
                 .build())
                 .stream().map(i -> new Aplicavel(texto(i, PK), aplicacao(i))).toList();
     }
@@ -248,6 +249,15 @@ public class CatalogoGateway {
         if (criado) putSeNaoExiste(putEan(p).put().item());
         p.getAplicacoes().forEach(a -> putSeNaoExiste(putAplicacao(p, a).put().item()));
         return criado;
+    }
+
+    // versão do arquivo de seed que já foi carregada inteira
+    public boolean seedCarregado(String versao) {
+        return obter(SEED).map(i -> versao.equals(texto(i, "versao"))).orElse(false);
+    }
+
+    public void marcarSeed(String versao) {
+        dynamo.putItem(r -> r.tableName(tabelas.catalogo()).item(item(SEED, DADOS).s("versao", versao).mapa()));
     }
 
     // estoque

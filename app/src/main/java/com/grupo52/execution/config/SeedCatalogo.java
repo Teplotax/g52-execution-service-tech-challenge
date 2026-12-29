@@ -15,25 +15,34 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
+import org.springframework.util.DigestUtils;
 import tools.jackson.databind.ObjectMapper;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.stream.Stream;
 
-// catálogo inicial igual em todos os ambientes; só cria o que não existe, então pode rodar a cada subida
+// catálogo inicial igual em todos os ambientes; carrega uma vez por versão do arquivo e só cria o que não existe
 @Slf4j
 @Component
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "app.seed.carregar", havingValue = "true", matchIfMissing = true)
 public class SeedCatalogo implements ApplicationRunner {
 
+    private static final int PARALELO = 8;
+
     private final CatalogoGateway catalogo;
     private final ObjectMapper json;
 
-    record Arquivo(List<Servico> servicos, List<Item> pecas, List<Item> insumos) {}
+    record Arquivo(List<Servico> servicos, List<Item> pecas, List<Item> insumos) {
+
+        List<Produto> produtos() {
+            return Stream.concat(pecas.stream(), insumos.stream()).map(Item::produto).toList();
+        }
+    }
 
     record Item(String sku, String ean, String nome, BigDecimal preco, Integer estoque, Integer estoqueMinimo,
                 TipoPeca tipoPeca, TipoInsumo tipoInsumo, BigDecimal quantidadeEmbalagem,
@@ -51,14 +60,25 @@ public class SeedCatalogo implements ApplicationRunner {
     }
 
     @Override
-    public void run(ApplicationArguments args) throws IOException {
-        Arquivo arquivo;
-        try (InputStream in = new ClassPathResource("seed/catalogo.json").getInputStream()) {
-            arquivo = json.readValue(in, Arquivo.class);
+    public void run(ApplicationArguments args) throws Exception {
+        byte[] conteudo = new ClassPathResource("seed/catalogo.json").getContentAsByteArray();
+        String versao = DigestUtils.md5DigestAsHex(conteudo);
+        if (catalogo.seedCarregado(versao)) {
+            log.info("seed do catálogo já carregado");
+            return;
         }
+        Arquivo arquivo = json.readValue(conteudo, Arquivo.class);
         long servicos = arquivo.servicos().stream().filter(catalogo::semearServico).count();
-        long produtos = java.util.stream.Stream.concat(arquivo.pecas().stream(), arquivo.insumos().stream())
-                .map(Item::produto).filter(catalogo::semearProduto).count();
+        List<Callable<Boolean>> cargas = arquivo.produtos().stream()
+                .<Callable<Boolean>>map(p -> () -> catalogo.semearProduto(p)).toList();
+        int produtos = 0;
+        // são milhares de aplicações, uma por uma demora
+        try (var pool = Executors.newFixedThreadPool(PARALELO)) {
+            for (var carga : pool.invokeAll(cargas)) {
+                if (carga.get()) produtos++;
+            }
+        }
+        catalogo.marcarSeed(versao);
         log.info("seed do catálogo: {} serviços e {} itens novos", servicos, produtos);
     }
 }
