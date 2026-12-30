@@ -72,18 +72,30 @@ Fluxo de branches igual ao dos outros repositórios do grupo: `feature/**`, `dev
 |---|---|---|
 | `1 - [FEAT] Build & PR` | Push em `feature/**` | Testes, cobertura, SonarCloud e PR para `develop` |
 | `2 - [DEV] Build and Deploy` | Push em `develop` | Deploy em dev e PR para `release/vX.X.X` |
+| `3 - [HOM] CI` | Push em `release/*` | Testes e cobertura, check do PR para `main` |
 | `3 - [HOM] Deploy & Promote` | Merge do PR de `develop` em `release/*` | Deploy em hom e PR para `main` |
 | `5 - [PROD] Deploy` | Push em `main` | Deploy em prod |
 
 O deploy (`deploy.yml`) roda nesta ordem:
 
 1. Testes com JaCoCo. O build falha com menos de 80% de cobertura de linhas ou de branches.
-2. Análise no SonarCloud, com espera pelo quality gate.
+2. Análise no SonarCloud, com espera pelo quality gate (só na `main`, limite do plano gratuito).
 3. Terraform do serviço.
 4. Imagem no ECR, com a tag do commit.
 5. Manifestos no EKS, com rollout e um teste em `/execution/info` pelo ALB.
 
 Com `destroy: true` no `.pipes.yml`, o mesmo fluxo remove os manifestos e depois a infraestrutura do serviço. O serviço precisa ser destruído antes do EKS, porque o Terraform consulta o cluster.
+
+## Testes e cobertura
+
+[![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=Teplotax_g52-execution-service-tech-challenge&metric=alert_status)](https://sonarcloud.io/summary/overall?id=Teplotax_g52-execution-service-tech-challenge)
+[![Cobertura](https://sonarcloud.io/api/project_badges/measure?project=Teplotax_g52-execution-service-tech-challenge&metric=coverage)](https://sonarcloud.io/summary/overall?id=Teplotax_g52-execution-service-tech-challenge)
+
+| Testes | Linhas | Branches | Mínimo |
+|---|---|---|---|
+| 59 | 99,0% | 85,9% | 80% |
+
+Medido com o JaCoCo em 29/12/2026. O número atual sai no resumo de cada execução do [CI](https://github.com/Teplotax/g52-execution-service-tech-challenge/actions), com o relatório completo no artefato `jacoco`. Os badges são da última análise da `main`.
 
 ## Configuração no GitHub
 
