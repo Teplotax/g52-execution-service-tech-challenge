@@ -17,8 +17,10 @@ class CatalogoIntegracaoTest extends IntegracaoBase {
     @Test
     void servicosDoSeedECrud() throws Exception {
         mvc.perform(get("/servicos")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(greaterThanOrEqualTo(9)))
-                .andExpect(jsonPath("$[0].id").value(1));
+                .andExpect(jsonPath("$.totalElements").value(greaterThanOrEqualTo(32)))
+                .andExpect(jsonPath("$.content.length()").value(20))
+                .andExpect(jsonPath("$.content[0].id").value(1));
+        mvc.perform(get("/servicos").param("nome", " OLEO do ")).andExpect(jsonPath("$.content[*].id", contains(1, 28)));
         mvc.perform(get("/servicos/1")).andExpect(jsonPath("$.pecas[0].tipoPeca").value("FILTRO_OLEO"))
                 .andExpect(jsonPath("$.insumos[0]").value("OLEO_MOTOR"));
 
@@ -26,7 +28,7 @@ class CatalogoIntegracaoTest extends IntegracaoBase {
                 .andExpect(header().string("Location", containsString("/servicos/")))
                 .andReturn().getResponse().getContentAsString();
         long id = json.readTree(corpo).get("id").asLong();
-        org.assertj.core.api.Assertions.assertThat(id).isGreaterThan(9);
+        org.assertj.core.api.Assertions.assertThat(id).isGreaterThan(32);
 
         putJson("/servicos/" + id, SERVICO.replace("1.5", "2.0")).andExpect(jsonPath("$.horasTecnicas").value(2.0));
         mvc.perform(delete("/servicos/" + id)).andExpect(status().isNoContent());
@@ -59,9 +61,11 @@ class CatalogoIntegracaoTest extends IntegracaoBase {
         postJson("/pecas", peca.replace("\"anoFim\":2020", "\"anoFim\":2010")).andExpect(status().isBadRequest());
 
         mvc.perform(get("/pecas").param("tipoPeca", "PASTILHA_FREIO"))
-                .andExpect(jsonPath("$[*].sku", hasItem(sku)))
-                .andExpect(jsonPath("$[0].aplicacoes").doesNotExist());
-        mvc.perform(get("/pecas")).andExpect(jsonPath("$[*].sku", hasItems(sku, "FILTRO_OLEO_001")));
+                .andExpect(jsonPath("$.content[*].sku", hasItem(sku)))
+                .andExpect(jsonPath("$.content[0].aplicacoes").doesNotExist());
+        mvc.perform(get("/pecas").param("size", "100").param("page", "1")).andExpect(jsonPath("$.page").value(1));
+        mvc.perform(get("/pecas").param("modeloId", "" + n)).andExpect(jsonPath("$.content[*].sku", contains(sku)));
+        mvc.perform(get("/pecas").param("modeloId", "" + n).param("ano", "2021")).andExpect(jsonPath("$.totalElements").value(0));
 
         // troca o ean: o antigo deixa de achar o item
         String novoEan = ean(n + 900_000);
@@ -93,6 +97,25 @@ class CatalogoIntegracaoTest extends IntegracaoBase {
     }
 
     @Test
+    void buscaPorTipoNomeEModelo() throws Exception {
+        // corolla 2020
+        mvc.perform(get("/pecas").param("modeloId", "1").param("ano", "2020").param("tipoPeca", "PNEU"))
+                .andExpect(jsonPath("$.content[*].sku", contains("PNEU_004")));
+        mvc.perform(get("/pecas").param("modeloId", "1").param("ano", "2010").param("tipoPeca", "PNEU"))
+                .andExpect(jsonPath("$.content[*].sku", contains("PNEU_003")));
+        mvc.perform(get("/pecas").param("modeloId", "1").param("nome", "amortecedor"))
+                .andExpect(jsonPath("$.content[*].sku", contains("AMORT_DIANT_002", "AMORT_TRAS_002")));
+        mvc.perform(get("/insumos").param("nome", "oleo de motor").param("size", "2").param("page", "2"))
+                .andExpect(jsonPath("$.content[*].sku", contains("OLEO_MOTOR_5W40")))
+                .andExpect(jsonPath("$.totalElements").value(5)).andExpect(jsonPath("$.totalPages").value(3));
+
+        mvc.perform(get("/pecas").param("ano", "2020")).andExpect(status().isUnprocessableContent());
+        for (String[] p : new String[][]{{"size", "0"}, {"size", "101"}, {"page", "-1"}, {"modeloId", "x"}}) {
+            mvc.perform(get("/pecas").param(p[0], p[1])).andExpect(status().isBadRequest());
+        }
+    }
+
+    @Test
     void pecaReservadaNaoPodeSerRemovida() throws Exception {
         Cenario c = cenario(5, 1);
         iniciarDiagnostico(c);
@@ -112,7 +135,7 @@ class CatalogoIntegracaoTest extends IntegracaoBase {
                 .andExpect(jsonPath("$.tipoInsumo").value("FLUIDO_FREIO"))
                 .andExpect(jsonPath("$.tipoPeca").doesNotExist())
                 .andExpect(jsonPath("$.unidadeDeMedida").value("ML"));
-        mvc.perform(get("/insumos").param("tipoInsumo", "FLUIDO_FREIO")).andExpect(jsonPath("$[*].sku", hasItem(sku)));
+        mvc.perform(get("/insumos").param("tipoInsumo", "FLUIDO_FREIO")).andExpect(jsonPath("$.content[*].sku", hasItem(sku)));
         mvc.perform(get("/insumos").param("tipoInsumo", "XPTO")).andExpect(status().isBadRequest());
         putJson("/insumos/" + sku, """
                 {"ean":"%s","nome":"Fluido DOT4 1L","preco":60.00,"estoqueMinimo":5,"quantidadeEmbalagem":1,"unidadeDeMedida":"L"}
@@ -130,7 +153,8 @@ class CatalogoIntegracaoTest extends IntegracaoBase {
     @Test
     void estoque() throws Exception {
         Cenario c = cenario(3, 1);
-        mvc.perform(get("/estoque")).andExpect(jsonPath("$[*].sku", hasItems(c.sku(), c.skuInsumo())));
+        mvc.perform(get("/estoque").param("size", "5")).andExpect(jsonPath("$.content.length()").value(5))
+                .andExpect(jsonPath("$.totalElements").value(greaterThanOrEqualTo(117)));
         postJson("/estoque/entrada", "{\"sku\":\"%s\",\"quantidade\":7}".formatted(c.sku()))
                 .andExpect(jsonPath("$.estoque").value(10)).andExpect(jsonPath("$.disponivel").value(10));
         postJson("/estoque/saida", "{\"sku\":\"%s\",\"quantidade\":10}".formatted(c.sku()))
@@ -138,9 +162,9 @@ class CatalogoIntegracaoTest extends IntegracaoBase {
         postJson("/estoque/saida", "{\"sku\":\"%s\",\"quantidade\":1}".formatted(c.sku()))
                 .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.message").value("Estoque disponível insuficiente: 0"));
-        mvc.perform(get("/estoque").param("abaixoDoMinimo", "true"))
-                .andExpect(jsonPath("$[*].sku", hasItem(c.sku())))
-                .andExpect(jsonPath("$[*].sku", not(hasItem(c.skuInsumo()))));
+        mvc.perform(get("/estoque").param("abaixoDoMinimo", "true").param("size", "100"))
+                .andExpect(jsonPath("$.content[*].sku", hasItem(c.sku())))
+                .andExpect(jsonPath("$.content[*].sku", not(hasItem(c.skuInsumo()))));
         postJson("/estoque/entrada", "{\"sku\":\"%s\",\"quantidade\":2}".formatted(c.skuInsumo()))
                 .andExpect(jsonPath("$.tipo").value("INSUMO"));
         postJson("/estoque/entrada", "{\"sku\":\"NADA\",\"quantidade\":1}").andExpect(status().isNotFound());
