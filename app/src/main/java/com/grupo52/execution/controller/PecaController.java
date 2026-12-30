@@ -6,12 +6,14 @@ import com.grupo52.execution.dto.request.AplicacaoRequest;
 import com.grupo52.execution.dto.request.AtualizarItemRequest;
 import com.grupo52.execution.dto.request.PecaRequest;
 import com.grupo52.execution.dto.response.ItemResponse;
+import com.grupo52.execution.dto.response.PagedResponse;
 import com.grupo52.execution.usecase.CatalogoUseCase;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/pecas")
@@ -22,8 +24,12 @@ public class PecaController extends ItemCatalogoController {
     }
 
     @GetMapping
-    public List<ItemResponse> listar(@RequestParam(required = false) TipoPeca tipoPeca) {
-        return listar(tipoPeca == null ? null : tipoPeca.name());
+    public PagedResponse<ItemResponse> listar(
+            @RequestParam(required = false) TipoPeca tipoPeca, @RequestParam(required = false) String nome,
+            @RequestParam(required = false) Long modeloId, @RequestParam(required = false) Integer ano,
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+        return super.listar(tipoPeca, nome, modeloId, ano, page, size);
     }
 
     @GetMapping("/{sku}")
@@ -38,7 +44,7 @@ public class PecaController extends ItemCatalogoController {
 
     @PutMapping("/{sku}")
     public ItemResponse atualizar(@PathVariable String sku, @Valid @RequestBody AtualizarItemRequest request) {
-        return super.atualizar(sku, request);
+        return atualizarItem(sku, request);
     }
 
     @DeleteMapping("/{sku}")
@@ -48,7 +54,7 @@ public class PecaController extends ItemCatalogoController {
 
     @PostMapping("/{sku}/aplicacoes")
     public ItemResponse adicionarAplicacao(@PathVariable String sku, @Valid @RequestBody AplicacaoRequest request) {
-        return super.adicionarAplicacao(sku, request);
+        return incluirAplicacao(sku, request);
     }
 
     @DeleteMapping("/{sku}/aplicacoes/{modeloId}/{anoInicio}")

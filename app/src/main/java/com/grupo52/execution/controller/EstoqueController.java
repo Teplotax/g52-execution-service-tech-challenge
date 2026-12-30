@@ -2,13 +2,15 @@ package com.grupo52.execution.controller;
 
 import com.grupo52.execution.dto.request.MovimentoEstoqueRequest;
 import com.grupo52.execution.dto.response.EstoqueResponse;
+import com.grupo52.execution.dto.response.PagedResponse;
 import com.grupo52.execution.usecase.EstoqueUseCase;
 import com.grupo52.execution.validation.Ean;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/estoque")
@@ -18,8 +20,11 @@ public class EstoqueController {
     private final EstoqueUseCase useCase;
 
     @GetMapping
-    public List<EstoqueResponse> listar(@RequestParam(defaultValue = "false") boolean abaixoDoMinimo) {
-        return useCase.listar(abaixoDoMinimo).stream().map(EstoqueResponse::of).toList();
+    public PagedResponse<EstoqueResponse> listar(
+            @RequestParam(defaultValue = "false") boolean abaixoDoMinimo,
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+        return PagedResponse.of(useCase.listar(abaixoDoMinimo), page, size, EstoqueResponse::of);
     }
 
     @GetMapping("/ean/{ean}")

@@ -79,9 +79,9 @@ class OutboxIntegracaoTest extends IntegracaoBase {
 
     @Test
     void seedRodaDeNovoSemDuplicar() throws Exception {
-        int antes = catalogo.listarServicos().size();
+        int antes = catalogo.listarServicos(null).size();
         seed.run(null);
-        assertThat(catalogo.listarServicos()).hasSize(antes);
+        assertThat(catalogo.listarServicos(null)).hasSize(antes);
         assertThat(catalogoGateway.buscarPorSku("FILTRO_OLEO_001")).isPresent();
         assertThat(catalogoGateway.buscarPorSku("OLEO_MOTOR_5W30")).isPresent();
         assertThat(catalogoGateway.buscarPorSku("NADA")).isEmpty();

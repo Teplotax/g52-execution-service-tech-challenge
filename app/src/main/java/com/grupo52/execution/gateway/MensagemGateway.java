@@ -1,6 +1,7 @@
 package com.grupo52.execution.gateway;
 
 import com.grupo52.execution.messaging.Envelope;
+import com.grupo52.execution.observability.Rastreio;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
@@ -32,7 +33,7 @@ public class MensagemGateway {
     private final Clock clock;
 
     public record Pendente(String id, String destino, String tipo, String corpo, String correlationId,
-                           int tentativas, String ordem) {}
+                           String sagaId, String trace, int tentativas, String ordem) {}
 
     // falha com rótulo "dedup" se a mensagem já foi processada
     public TransactWriteItem recebida(String messageId, String tipo) {
@@ -49,6 +50,7 @@ public class MensagemGateway {
         return TransactWriteItem.builder().put(p -> p.tableName(tabelas.mensagens())
                 .item(new Item().s(PK, "MSG#" + id).s("direcao", "SAIDA").s("destino", destino)
                         .s("tipo", envelope.type()).s("correlationId", envelope.correlationId())
+                        .s("sagaId", envelope.sagaId()).s("trace", Rastreio.trace())
                         .s("corpo", json.writeValueAsString(envelope)).s("criadoEm", instante(agora))
                         .n("tentativas", 0).s("gsi1pk", PENDENTE).s("gsi1sk", instante(agora) + "#" + id).mapa()))
                 .build();
@@ -62,7 +64,7 @@ public class MensagemGateway {
                         .limit(limite))
                 .items().stream()
                 .map(i -> new Pendente(texto(i, PK).substring(4), texto(i, "destino"), texto(i, "tipo"), texto(i, "corpo"),
-                        texto(i, "correlationId"), inteiro(i, "tentativas"), texto(i, "gsi1sk")))
+                        texto(i, "correlationId"), texto(i, "sagaId"), texto(i, "trace"), inteiro(i, "tentativas"), texto(i, "gsi1sk")))
                 .toList();
     }
 
