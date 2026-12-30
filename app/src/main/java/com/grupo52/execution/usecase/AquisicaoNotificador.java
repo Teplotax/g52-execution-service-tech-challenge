@@ -2,6 +2,8 @@ package com.grupo52.execution.usecase;
 
 import com.grupo52.execution.domain.Execucao;
 import com.grupo52.execution.domain.ItemFaltante;
+import com.grupo52.execution.observability.EventosNegocio;
+import com.grupo52.execution.observability.Rastreio;
 import jakarta.mail.internet.MimeMessage;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
@@ -53,6 +55,8 @@ public class AquisicaoNotificador {
             sender.send(mensagem);
         } catch (Exception ex) {
             log.error("falha ao enviar o e-mail de aquisição da OS {}", e.getOsId(), ex);
+            Rastreio.marcar(null, null, e.getOsId());
+            EventosNegocio.integracaoFalha("EMAIL", "Aquisição", ex);
         }
     }
 

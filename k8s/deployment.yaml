@@ -27,23 +27,28 @@ spec:
                 name: execution-service-infra
             - secretRef:
                 name: execution-service-secrets
+          # jvm com agente do new relic demora pra subir; as outras probes só começam depois desta
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 60
           readinessProbe:
             httpGet:
               path: /actuator/health/readiness
               port: 8080
-            initialDelaySeconds: 30
             periodSeconds: 10
             failureThreshold: 6
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
               port: 8080
-            initialDelaySeconds: 60
             periodSeconds: 20
           resources:
             requests:
               cpu: "200m"
               memory: "384Mi"
             limits:
-              cpu: "500m"
+              cpu: "1"
               memory: "768Mi"

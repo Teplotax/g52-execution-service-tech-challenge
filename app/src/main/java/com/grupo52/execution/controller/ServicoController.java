@@ -2,14 +2,16 @@ package com.grupo52.execution.controller;
 
 import com.grupo52.execution.domain.Servico;
 import com.grupo52.execution.dto.request.ServicoRequest;
+import com.grupo52.execution.dto.response.PagedResponse;
 import com.grupo52.execution.usecase.CatalogoUseCase;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/servicos")
@@ -19,8 +21,11 @@ public class ServicoController {
     private final CatalogoUseCase useCase;
 
     @GetMapping
-    public List<Servico> listar() {
-        return useCase.listarServicos();
+    public PagedResponse<Servico> listar(
+            @RequestParam(required = false) String nome,
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+        return PagedResponse.of(useCase.listarServicos(nome), page, size, s -> s);
     }
 
     @GetMapping("/{id}")
