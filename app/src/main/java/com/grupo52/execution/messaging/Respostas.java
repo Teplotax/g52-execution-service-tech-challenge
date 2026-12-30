@@ -2,6 +2,7 @@ package com.grupo52.execution.messaging;
 
 import com.grupo52.execution.domain.Execucao;
 import com.grupo52.execution.gateway.MensagemGateway;
+import com.grupo52.execution.observability.Rastreio;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
@@ -33,6 +34,7 @@ public class Respostas {
     }
 
     private TransactWriteItem montar(String tipo, String sagaId, Long osId, String correlationId, Object payload) {
+        Rastreio.marcar(null, sagaId, osId);
         Envelope<Object> envelope = new Envelope<>(UUID.randomUUID(), tipo, sagaId, osId, correlationId,
                 clock.instant(), Envelope.PRODUCER, payload);
         return mensagens.enviar(DESTINO, envelope);
