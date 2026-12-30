@@ -1,10 +1,10 @@
 package com.grupo52.execution.config;
 
+import com.grupo52.execution.observability.Rastreio;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.slf4j.MDC;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -20,7 +20,6 @@ import java.util.UUID;
 public class CorrelationIdFilter extends OncePerRequestFilter {
 
     public static final String HEADER = "x-correlationid";
-    public static final String MDC_KEY = "correlationId";
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
@@ -29,12 +28,12 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
         if (!StringUtils.hasText(correlationId)) {
             correlationId = UUID.randomUUID().toString();
         }
-        MDC.put(MDC_KEY, correlationId);
+        Rastreio.marcar(correlationId, null, null);
         response.setHeader(HEADER, correlationId);
         try {
             chain.doFilter(request, response);
         } finally {
-            MDC.remove(MDC_KEY);
+            Rastreio.limpar();
         }
     }
 }

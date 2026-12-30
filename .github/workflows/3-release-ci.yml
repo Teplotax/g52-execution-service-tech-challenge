@@ -1,0 +1,17 @@
+name: "3 - [HOM] CI"
+
+# o PR de release para main é aberto pelo GITHUB_TOKEN e não dispara workflow;
+# rodando no push da release, o check aparece no PR e pode ser obrigatório na main
+on:
+  push:
+    branches:
+      - 'release/**'
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit

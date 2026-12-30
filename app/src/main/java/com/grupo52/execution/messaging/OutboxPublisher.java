@@ -2,6 +2,7 @@ package com.grupo52.execution.messaging;
 
 import com.grupo52.execution.gateway.MensagemGateway;
 import com.grupo52.execution.gateway.MensagemGateway.Pendente;
+import com.grupo52.execution.observability.Rastreio;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -57,6 +58,8 @@ public class OutboxPublisher {
         Map<String, MessageAttributeValue> atributos = new HashMap<>();
         atributos.put("type", texto(p.tipo()));
         if (p.correlationId() != null) atributos.put("correlationId", texto(p.correlationId()));
+        if (p.sagaId() != null) atributos.put("sagaId", texto(p.sagaId()));
+        if (p.trace() != null) atributos.put(Rastreio.TRACE, texto(p.trace()));
         sqs.sendMessage(r -> r.queueUrl(url).messageBody(p.corpo()).messageAttributes(atributos));
     }
 
