@@ -24,7 +24,7 @@ class OutboxPublisherTest {
     private final OutboxPublisher publisher = new OutboxPublisher(mensagens, sqs, new Filas("entrada", "g52-os-saga-replies-dev"), 10);
 
     private static Pendente pendente(String destino, String correlationId) {
-        return new Pendente("id-" + destino, destino, "ItensReservados", "{}", correlationId, 0, "x");
+        return new Pendente("id-" + destino, destino, "ItensReservados", "{}", correlationId, correlationId, correlationId, 0, "x");
     }
 
     @Test
