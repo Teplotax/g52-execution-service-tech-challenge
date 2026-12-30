@@ -72,7 +72,7 @@ data "aws_iam_policy_document" "sqs" {
       "sqs:GetQueueAttributes",
       "sqs:GetQueueUrl",
     ]
-    resources = [aws_sqs_queue.entrada.arn]
+    resources = ["arn:aws:sqs:${var.aws_region}:${data.aws_caller_identity.current.account_id}:${local.fila_entrada}"]
   }
 
   statement {
